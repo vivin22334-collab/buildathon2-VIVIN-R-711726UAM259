@@ -34,6 +34,14 @@ def home():
 
 # TODO 4 (extra): add /cube/<int:n> that shows n × n × n.
 #   Then try /square/hello in the browser. What happens, and why?
+@app.route("/square/<int:n>")
+def square(n):
+    return f"<h1>{n} × {n} = {n * n}</h1><a href='/'>Home</a>"
+
+
+@app.route("/cube/<int:n>")
+def cube(n):
+    return f"<h1>{n} × {n} × {n} = {n * n * n}</h1><a href='/'>Home</a>"
 
 
 if __name__ == "__main__":
